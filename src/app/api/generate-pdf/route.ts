@@ -17,10 +17,10 @@ export async function POST(request: NextRequest) {
         // 먼저 @sparticuz/chromium 시도 (Vercel 환경에서 최적화됨)
         try {
             browser = await puppeteer.launch({
-                args: chromium.args,
-                defaultViewport: chromium.defaultViewport,
+                args: puppeteer.defaultArgs({ args: chromium.args, headless: "shell" }),
+                defaultViewport: { width: 1920, height: 1080, deviceScaleFactor: 1 },
                 executablePath: await chromium.executablePath(),
-                headless: chromium.headless,
+                headless: "shell",
             });
             console.log('Using @sparticuz/chromium');
         } catch (chromiumError) {
